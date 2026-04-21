@@ -1,7 +1,4 @@
 # -*- coding: utf-8 -*-
-# @Time    : 2020/4/25 22:59
-# @Author  : Hui Wang
-
 import os
 import numpy as np
 import random
@@ -21,19 +18,19 @@ time_stmp = time.time()
 
 
 def write_args_to_log(args):
-    """将命令行参数格式化写入日志的封装函数，可复用"""
+ 
     try:
         with open(args.log_file, 'a', encoding='utf-8') as f: 
             time_str = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-            f.write(f"===== 程序运行参数 | {time_str} =====\n")
+        
           
             for k, v in sorted(vars(args).items()):
                 f.write(f"{k:<15} = {v}\n")
             f.write('\n')
-        print(f"参数已成功写入日志：{args.log_file}")
+      
     except Exception as e:
        
-        print(f"警告：参数写入日志失败！错误信息：{str(e)}")
+        print(f"error {str(e)}")
 def main():
     parser = argparse.ArgumentParser()
 
@@ -139,15 +136,14 @@ def main():
     parser.add_argument("--pred_save_path", type=str, default="", help="item embeddings path")
     parser.add_argument("--map_file", type=str, default="", help="preference embeddings path")
     parser.add_argument("--save_eval",action="store_true")
-    #
     parser.add_argument("--both_eval",action="store_true")
     parser.add_argument("--use_item_target",action="store_true")
-    #停止测试以及衡量标准
+    
     parser.add_argument("--decline",action="store_true",help="whether stop train when decilne")
-    parser.add_argument('--val_dataset',type=str,default="all_data",help="what data use during val") #可选值为 "all_data","filter_data","not_filter_data"
+    parser.add_argument('--val_dataset',type=str,default="all_data",help="what data use during val") # "all_data","filter_data","not_filter_data"
     parser.add_argument("--early_stop_step",type=int,default=30)
 
-    #保存物品embs
+
     parser.add_argument("--save_item_embs",action="store_true")
     parser.add_argument("--eval_sim",action="store_true")
     parser.add_argument("--item_embs_save_path",type=str,default=None)
@@ -235,7 +231,7 @@ def main():
 
         
         if args.item_size !=0:
-            args.item_size = args.item_size+1 #加1，为0留位置
+            args.item_size = args.item_size+1 #
         else:
             args.item_size=item_size+1
         print(args.item_size)
@@ -249,7 +245,7 @@ def main():
         # set item score in train set to `0` in validation
         args.train_matrix = valid_matrix
 
-        if not args.do_eval and not args.continue_train :#非训练时，才保存路径，否则导入
+        if not args.do_eval and not args.continue_train :
             # save model
             checkpoint = args_str + str(time_stmp) + '.pt'
             args.checkpoint_path = os.path.join(args.output_dir, checkpoint)
@@ -298,7 +294,6 @@ def main():
             test_sampler = SequentialSampler(test_dataset)
             test_dataloader = DataLoader(test_dataset, sampler=test_sampler, batch_size=args.batch_size)
 
-        # 创建模型名称到类的映射
         model_dict = {
             'SASRec': SASRec,
             'Mamba4Rec': Mamba4Rec,
@@ -405,7 +400,7 @@ def main():
         test_data, max_item, _ = get_user_seqs(args.data_file + "/test_data.txt")
         item_size = max(item_size, max_item)
         if args.item_size !=0:
-            args.item_size = args.item_size+1 #加1，为0留位置
+            args.item_size = args.item_size+1
         else:
             args.item_size=item_size+1
         # valid_matrix = generate_rating_matrix(valid_data, args.item_size)
