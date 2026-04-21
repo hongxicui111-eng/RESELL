@@ -1,0 +1,5 @@
+{
+    "embedding_model": "Qwen3-Embedding-8B",
+    "item_embs_path": "data/Movielens/flowdata_2001-01_235B/id_meta_data.npy",
+    "map_file_path": "data/Movielens/flowdata_2001-01_235B/id_meta_data.json"
+  }
