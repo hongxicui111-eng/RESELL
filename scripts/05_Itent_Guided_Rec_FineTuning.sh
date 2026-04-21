@@ -11,7 +11,6 @@ INPUT_JSON="data/Toys/all_data/all_data"
 OUTPUT_JSON="data/Toys/all_data/all_data_res_065_ori_item/"
 OUTPUT_LOG="data/Toys/all_data/all_data_same_T=0_sampe1.log"
 
-echo "运行 Python 脚本..."
 python3   $QUERY_PY \
   --model_name $CHECKPOINT_PATH \
   --input_dir $INPUT_JSON \
