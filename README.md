@@ -6,9 +6,17 @@ Official reproduction code for the paper **Improving Sequential Recommendation t
 
 ![RESELL framework](figure/framework.png)
 
-RESELL is a framework for improving sequential recommendation with reinforced serendipitous guidance from LLMs. 
+RESELL is a framework for improving sequential recommendation with serendipitous guidance . The project follows the paper's training pipeline and combines LLM-based intent modeling with a lightweight sequential recommender.
 
+The overall workflow includes:
 
+a. **Serendipitous Intent Reasoning**: a teacher LLM infers user-specific serendipitous intents from interaction history and target serendipitous items.  
+b. **Serendipitous Intent Distillation**: a student LLM is trained to infer potential serendipitous intents only from historical sequences.  
+c. **Intent-Enhanced Representation Learning**: semantic item representations are learned for item recall and serendipitous reward computation.  
+d.**Intent Alignment via Reinforcement Learning**: reinforcement learning is used to align generated intents with recommendation utility.  
+e. **Serendipitous Intent-Guided Recommender Fine-Tuning**: a lightweight sequential recommender is fine-tuned with inferred intents for serendipitous recommendation.  
+
+f. During serving, only the fine-tuned lightweight sequential recommender is used, which keeps inference efficient and computationally economical.
 
 ## Project Structure
 
@@ -19,7 +27,7 @@ RESELL/
 ├── llm_server/        # local inference scripts for distilled student LLM
 ├── rec_model/         # sequential recommender training and evaluation
 ├── scripts/           # end-to-end runnable pipeline scripts
-└── figure/            # figures
+└── figure/            # figures or visual assets
 ```
 
 ## Dependencies
@@ -116,7 +124,7 @@ Script: `scripts/05_Itent_Guided_Rec_FineTuning.sh`
 
 This stage includes three parts:
 
-1. Use the RL-aligned student LLM to infer intents for the full dataset
+1. Use the distilled or RL-aligned student LLM to infer intents for the full dataset
 2. Embed the inferred intent results
 3. Fine-tune the sequential recommender with auxiliary intent signals
 
@@ -162,6 +170,7 @@ bash scripts/06_Rec_Servering.sh
 - The provided scripts currently use the `Toys` dataset as an example.
 - Many paths, checkpoints, model names, and GPU settings are hard-coded in the shell scripts; you should adjust them to match your local environment before running.
 - Distributed training parameters in RL and SFT scripts assume access to multi-GPU or multi-node resources.
+- Some script variables are chained across stages, so it is recommended to keep dataset naming, threshold values, and window sizes consistent across the full pipeline.
 
 ## Citation
 
@@ -170,7 +179,7 @@ If you find this repository useful, please cite the original paper:
 ```bibtex
 @inproceedings{resell,
   title={Improving Sequential Recommendation through Reinforced Serendipitous Guidance from LLMs},
-  author={Anonymous Author(s)},
+  author={Unknown},
   booktitle={Unknown},
   year={Unknown}
 }
