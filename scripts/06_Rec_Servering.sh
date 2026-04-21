@@ -1,9 +1,9 @@
 #!/bin/bash
 
-# ================= GPU 设置 =================
+
 export CUDA_VISIBLE_DEVICES=1
 
-# ================= 基本路径 =================
+
 DATA_DIR="data/Toys/flowdata_070"
 EVAL_DATA="data/Toys/flowdata_070/filter_data/test_data_threshold0.71_window20.txt"
 NOT_EVAL_DATA="data/Toys/flowdata_070/filter_data/test_data_threshold0.71_window20notfilter.txt"
