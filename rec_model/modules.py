@@ -149,7 +149,7 @@ class SelfAttention(nn.Module):
 
         self.attn_dropout = nn.Dropout(args.attention_probs_dropout_prob)
 
-        # 做完self-attention 做一个前馈全连接 LayerNorm 输出
+    
         self.dense = nn.Linear(args.hidden_size, args.hidden_size)
         self.LayerNorm = LayerNorm(args.hidden_size, eps=1e-12)
         self.out_dropout = nn.Dropout(args.hidden_dropout_prob)
@@ -249,7 +249,7 @@ class LinrecAttention(nn.Module):
 
         self.attn_dropout = nn.Dropout(args.attention_probs_dropout_prob)
 
-        # 做完self-attention 做一个前馈全连接 LayerNorm 输出
+    
         self.dense = nn.Linear(args.hidden_size, args.hidden_size)
         self.LayerNorm = LayerNorm(args.hidden_size, eps=1e-12)
         self.out_dropout = nn.Dropout(args.hidden_dropout_prob)
@@ -798,7 +798,6 @@ class TTTBase(nn.Module):
         # when input sequence length is not a multiple of mini_batch_size
         # we need to compute them seperately, when computing the reminder,
         # we will need the last_mini_batch_params_dict to continue TTT learning
-        # 说人话就是凑整了用对偶的方法求解，没凑整只能一个一个求
         if num_mini_batch > 0:
             inputs = {
                 "XQ": XQ[:, :, : num_mini_batch * self.mini_batch_size],
