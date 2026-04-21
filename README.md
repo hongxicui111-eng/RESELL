@@ -6,7 +6,7 @@ Official reproduction code for the paper **Improving Sequential Recommendation t
 
 ![RESELL framework](/figure/framework.png)
 
-RESELL is a framework for improving sequential recommendation with serendipitous guidance. The project follows the paper's training pipeline and combines LLM-based intent modeling with a lightweight sequential recommender.
+RESELL is a framework for improving sequential recommendation with serendipitous guidance. The project follows the paper's training pipeline and combines LLM-based intent modeling with lightweight sequential recommenders.
 
 The overall workflow includes:
 
@@ -27,7 +27,7 @@ RESELL/
 ├── llm_server/        # local inference scripts for distilled student LLM
 ├── rec_model/         # sequential recommender training and evaluation
 ├── scripts/           # end-to-end runnable pipeline scripts
-└── figure/            # figures or visual assets
+└── figure/            # figures 
 ```
 
 ## Dependencies
