@@ -6,8 +6,6 @@ RUN_NAME="Toys_071"
 
 
 CHECKPOINT_PATH="stage1/RL/GRPO_Toys_Results/${RUN_NAME}"
-
-MODEL_PATH="/home/cuihongxi/stage1/RL/GRPO_Movie_Results/movielens_065_ori_item"
 QUERY_PY="llm_server/llm_local_dir.py"
 INPUT_JSON="data/Toys/all_data/all_data"
 OUTPUT_JSON="data/Toys/all_data/all_data_res_065_ori_item/"
