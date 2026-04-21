@@ -636,7 +636,6 @@ def sample_logits(
     topk_num: int = 1,
     posive_items: torch.Tensor = None,  
 ):
-    # 基础断言
     assert logits.dim() == 2, "logits must be [B, L]"
     assert temperature > 0
     assert 0.0 < top_p <= 1.0
