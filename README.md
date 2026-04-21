@@ -51,28 +51,11 @@ Script: `scripts/00_data_split_prepare.sh`
 
 This step prepares the dataset split and initial metadata used by the later stages.
 
-Main configurable variables include:
-
-- `DATA_SOURCE_DIR`: raw dataset directory
-- `DATA_SPLIT_DIR`: processed output directory
-- `DATA_TYPE`: dataset name
-- `CUTTING_TIME`: split timestamp
-- `EMBEDDING_MODEL`: embedding model used in preprocessing
-- `TEACHER_MODEL`: teacher LLM name
-- `THRESHOLD`: filtering threshold
-- `WINDOW_SIZE`: historical window size
-
 ### 2. Serendipitous Intent Reasoning
 
 Script: `scripts/01_Sere_Intent_Reasoning.sh`
 
 This stage uses a teacher LLM to generate serendipitous intent reasoning chains for training data construction.
-
-Main inputs and outputs:
-
-- Input: filtered training JSON under `${DATA_SPLIT_DIR}/filter_data/`
-- Output: reasoning result JSON and corresponding log file
-- Entry script: `data_prepare/llm_query_large.py`
 
 ### 3. Intent-Enhanced representation data construction
 
@@ -80,43 +63,17 @@ Script: `scripts/02_Intent_Enhance.sh`
 
 This step builds training data for downstream student LLM distillation and representation learning.
 
-Entry script:
-
-- `data_prepare/data_process_part2.py`
-
 ### 4. Serendipitous Intent Distillation
 
 Script: `scripts/03_Sere_Intent_Distillation.sh`
 
 This stage performs supervised fine-tuning of the student LLM.
 
-Entry script:
-
-- `llm_train/sft_train.py`
-
-Implementation notes:
-
-- Training is launched with `accelerate`
-- Optional LoRA training is supported through `USE_LORA`
-- DeepSpeed config: `llm_train/ds_config_zero2.json`
-- Output checkpoints are saved under `sft_results/`
-
 ### 5. Intent Alignment via Reinforcement Learning
 
 Script: `scripts/04_Intent_Alignment.sh`
 
 This stage aligns the student LLM with recommendation utility using RL.
-
-Entry components:
-
-- `openrlhf.cli.train_ppo_ray`
-- `llm_train/agent_fuc.py`
-
-Implementation notes:
-
-- Uses `openrlhf` and `vllm`
-- Relies on Ray-based distributed training
-- Saves RL checkpoints under `stage1/RL/GRPO_Toys_Results/`
 
 ### 6. Intent-Guided sequential recommender fine-tuning
 
@@ -128,28 +85,12 @@ This stage includes three parts:
 2. Embed the inferred intent results
 3. Fine-tune the sequential recommender with auxiliary intent signals
 
-Entry components:
-
-- LLM inference: `llm_server/llm_local_dir.py`
-- Embedding generation: `llm_train/emb_ray.py`
-- Recommender training: `rec_model/run_finetune_full.py`
-
-Supported recommender backbones in the script include:
-
-- `SASRec`
-- `Mamba4Rec`
-- `TTT4Rec`
-- `LightSANs`
-
 ### 7. Recommendation serving / evaluation
 
 Script: `scripts/06_Rec_Servering.sh`
 
 This script is used for final recommender evaluation and serving-style inference on saved checkpoints.
 
-Entry script:
-
-- `rec_model/run_finetune_full.py`
 
 ## Running Order
 
@@ -170,7 +111,6 @@ bash scripts/06_Rec_Servering.sh
 - The provided scripts currently use the `Toys` dataset as an example.
 - Many paths, checkpoints, model names, and GPU settings are hard-coded in the shell scripts; you should adjust them to match your local environment before running.
 - Distributed training parameters in RL and SFT scripts assume access to multi-GPU or multi-node resources.
-- Some script variables are chained across stages, so it is recommended to keep dataset naming, threshold values, and window sizes consistent across the full pipeline.
 
 ## Citation
 
