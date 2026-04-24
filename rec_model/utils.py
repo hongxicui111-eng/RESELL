@@ -290,8 +290,6 @@ def LogLoss(preds, trues):
     r"""Logloss_ (also known as logistic loss or cross-entropy loss) is used to evaluate the probabilistic
     output of the two-class classifier.
 
-    .. _Logloss: http://wiki.fast.ai/index.php/Log_Loss
-
     .. math::
         LogLoss = \frac{1}{|S|} \sum_{(u,i) \in S}(-((r_{u i} \ \log{\hat{r}_{u i}}) + {(1 - r_{u i})}\ \log{(1 - \hat{r}_{u i})}))
     """
@@ -336,7 +334,6 @@ def AUC(preds, trues):
     r"""AUC_ (also known as Area Under Curve) is used to evaluate the two-class model, referring to
     the area under the ROC curve.
 
-    .. _AUC: https://en.wikipedia.org/wiki/Receiver_operating_characteristic#Area_under_the_curve
 
     Note:
         This metric does not calculate group-based AUC which considers the AUC scores
