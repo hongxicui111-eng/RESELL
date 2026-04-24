@@ -31,13 +31,6 @@ from transformers.utils import ModelOutput, logging
 
 
 def gelu(x):
-    """Implementation of the gelu activation function.
-        For information: OpenAI GPT's gelu is slightly different
-        (and gives slightly different results):
-        0.5 * x * (1 + torch.tanh(math.sqrt(2 / math.pi) *
-        (x + 0.044715 * torch.pow(x, 3))))
-        Also see https://arxiv.org/abs/1606.08415
-    """
     return x * 0.5 * (1.0 + torch.erf(x / math.sqrt(2.0)))
 
 def swish(x):
@@ -127,7 +120,6 @@ class Embeddings(nn.Module):
         items_embeddings = self.item_embeddings(input_ids)
         position_embeddings = self.position_embeddings(position_ids)
         embeddings = items_embeddings + position_embeddings
-        # 修改属性
         embeddings = self.LayerNorm(embeddings)
         embeddings = self.dropout(embeddings)
         return embeddings
@@ -475,10 +467,6 @@ class MambaLayers(nn.Module):
 
 
 def permute_qk(q, k):
-    # NOTE: EasyLM and transformers use different method to compute rotary emebdding
-    # we manually reorder the dim here to match our JAX implementation
-    # which may not be optimal for speed
-    # reference: https://github.com/young-geng/EasyLM/blob/981a2ed9630f44258a94b6f44dff2b7bd203ae8d/EasyLM/models/llama/convert_hf_to_easylm.py#L33
     bsz, num_head, seq_len, head_dim = q.shape
     q = q.reshape(bsz, num_head, seq_len, head_dim // 2, 2).transpose(3, 4).reshape(bsz, num_head, seq_len, head_dim)
     k = k.reshape(bsz, num_head, seq_len, head_dim // 2, 2).transpose(3, 4).reshape(bsz, num_head, seq_len, head_dim)
@@ -486,10 +474,6 @@ def permute_qk(q, k):
     return q, k
 
 def undo_permute_qk(q, k):
-    # NOTE: EasyLM and transformers use different method to compute rotary emebdding
-    # we manually undo the reorder the dim here to match our JAX implementation
-    # which may not be optimal for speed
-    # reference: https://github.com/young-geng/EasyLM/blob/981a2ed9630f44258a94b6f44dff2b7bd203ae8d/EasyLM/models/llama/convert_hf_to_easylm.py#L33
     bsz, num_head, seq_len, head_dim = q.shape
     q = q.reshape(bsz, num_head, seq_len, 2, head_dim // 2).transpose(3, 4).reshape(bsz, num_head, seq_len, head_dim)
     k = k.reshape(bsz, num_head, seq_len, 2, head_dim // 2).transpose(3, 4).reshape(bsz, num_head, seq_len, head_dim)
@@ -554,8 +538,8 @@ class RotaryEmbedding(nn.Module):
         # x: [bs, num_attention_heads, seq_len, head_size]
         inv_freq_expanded = self.inv_freq[None, :, None].float().expand(position_ids.shape[0], -1, 1).to(x.device)
         position_ids_expanded = position_ids[:, None, :].float().to(x.device)
-        # Force float32 since bfloat16 loses precision on long contexts
-        # See https://github.com/huggingface/transformers/pull/29285
+
+        
         device_type = x.device.type
         device_type = device_type if isinstance(device_type, str) and device_type != "mps" else "cpu"
         # print("---------", device_type)
@@ -935,11 +919,7 @@ class TTTLinear(TTTBase):
         L = inputs["XV"].shape[2] * inputs["XV"].shape[3]
         device = inputs["XV"].device
         dtype = inputs["XV"].dtype
-
-        # NOTE:
-        # for prefilling, we will always use dual form for faster computation
-        # we need to use primal form if mini_batch_size is not a multiple of self.mini_batch_size
-        # since we need store the gradient for the next mini-batch computation
+        
         use_dual_form = cache_params is None or mini_batch_size % self.mini_batch_size == 0
 
         def compute_mini_batch(params_dict, inputs):
