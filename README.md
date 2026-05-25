@@ -124,5 +124,3 @@ If you find this repository useful, please cite the original paper:
   year={Unknown}
 }
 ```
-
-Please replace the BibTeX entry above with the official publication information of the paper.
