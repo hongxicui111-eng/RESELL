@@ -1,5 +1,5 @@
 
-MODEL_PATH="Qwen-235B-A22B-Instruct-2507"
+MODEL_PATH="Qwen3-235B-A22B-Instruct-2507"
 
 QUERY_PY="data_prepare/llm_query_large.py"
 
