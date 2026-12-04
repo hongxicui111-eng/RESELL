@@ -118,9 +118,13 @@ If you find this repository useful, please cite the original paper:
 
 ```bibtex
 @inproceedings{resell,
-  title={Improving Sequential Recommendation through Reinforced Serendipitous Guidance from LLMs},
-  author={Unknown},
-  booktitle={Unknown},
-  year={Unknown}
+  title     = {Improving Sequential Recommendation through Reinforced Serendipitous Guidance from {LLMs}},
+  author    = {Cui, Hongxi and Sun, Yijia and Ge, Xuri and Yang, Jiyuan and Wu, Shiguang and Chen, Zhumin and Luo, Qiang and Wang, Yiyu and Tang, Ruiming and Li, Han and Xin, Xin},
+  booktitle = {Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining},
+  series    = {WSDM 2027},
+  year      = {2027},
+  publisher = {Association for Computing Machinery},
+  doi       = {10.1145/3862322.3863736},
+  url       = {https://doi.org/10.1145/3862322.3863736}
 }
 ```
